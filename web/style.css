@@ -1,0 +1,467 @@
+/* Layout: one open column on white, no card; groups separated by space and hairlines.
+   Monochrome: colour only ever means something (green = connected, red = over the limit). */
+:root {
+	--bg: #fcfcfd;
+	--surface: #f1f2f4;
+	--ink: #1a1c21;
+	--muted: #6b7079;
+	--line: #e3e5e9;
+	--ok: #15803d;
+	--over: #c62828;
+	--over-wash: #fdeeee;
+
+	--font: "Instrument Sans Variable", "Segoe UI", system-ui, sans-serif;
+	--step-0: 0.8125rem;
+	--step-1: 0.9375rem;
+	--step-2: 1.0625rem;
+	--step-3: 1.75rem;
+	--step-4: 3rem;
+
+	--radius: 8px;
+	color-scheme: light;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+[hidden] {
+	display: none !important;
+}
+
+body {
+	margin: 0;
+	background: var(--bg);
+	color: var(--ink);
+	font-family: var(--font);
+	font-size: var(--step-1);
+	line-height: 1.45;
+	padding-block: 14px 20px;
+	padding-left: max(16px, env(safe-area-inset-left, 0px));
+	padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+.page {
+	max-width: 600px;
+	margin-inline: auto;
+	display: grid;
+}
+
+.page > section {
+	display: grid;
+	gap: 10px;
+	padding-block: 12px;
+	border-top: 1px solid var(--line);
+}
+
+h2 {
+	margin: 0;
+	font-size: var(--step-1);
+	font-weight: 600;
+}
+
+/* Top bar: connection on the left, quiet controls on the right */
+.topbar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px;
+	padding-block: 0 6px;
+}
+
+
+.room {
+	font-size: var(--step-0);
+	color: var(--muted);
+	padding-right: 10px;
+	border-right: 1px solid var(--line);
+	margin-right: 6px;
+}
+
+.room strong {
+	color: var(--ink);
+	font-weight: 600;
+}
+
+.status {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	font-size: var(--step-0);
+	font-weight: 500;
+	color: var(--muted);
+}
+
+/* Pushes the controls right; offline, the count is hidden, so the status does it */
+.people,
+.status:has(+ .people[hidden]) {
+	margin-right: auto;
+}
+
+.people {
+	font-size: var(--step-0);
+	color: var(--muted);
+	font-variant-numeric: tabular-nums;
+	padding-left: 6px;
+}
+
+.status::before {
+	content: "";
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: var(--ok);
+}
+
+.status[data-state="offline"]::before {
+	background: transparent;
+	box-shadow: inset 0 0 0 1.5px var(--muted);
+}
+
+/* Fields */
+.field {
+	display: grid;
+	gap: 4px;
+	min-width: 0;
+}
+
+label {
+	font-size: var(--step-0);
+	color: var(--muted);
+}
+
+input,
+button {
+	font: inherit;
+	color: inherit;
+}
+
+input {
+	width: 100%;
+	min-height: 38px;
+	padding: 7px 10px;
+	background: var(--surface);
+	border: 1px solid transparent;
+	border-radius: var(--radius);
+}
+
+input:hover {
+	border-color: var(--line);
+}
+
+input:focus {
+	background: var(--bg);
+	border-color: var(--ink);
+	outline: none;
+}
+
+/* The trip name reads like a document title until you edit it */
+.trip-name {
+	min-height: 0;
+	padding: 2px 6px;
+	margin-left: -6px;
+	width: calc(100% + 6px);
+	background: transparent;
+	font-size: var(--step-3);
+	font-weight: 600;
+	letter-spacing: -0.02em;
+}
+
+.title-field label {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+.settings {
+	max-width: 220px;
+}
+
+[aria-invalid="true"] {
+	border-color: var(--over);
+	background: var(--over-wash);
+}
+
+.error {
+	color: var(--over);
+	font-size: var(--step-0);
+}
+
+.error:empty,
+.commit-result:empty {
+	display: none;
+}
+
+:focus-visible {
+	outline: 2px solid var(--ink);
+	outline-offset: 2px;
+}
+
+/* Buttons */
+button {
+	min-height: 34px;
+	padding: 6px 12px;
+	border-radius: var(--radius);
+	border: 1px solid var(--line);
+	background: var(--bg);
+	cursor: pointer;
+}
+
+button:hover {
+	background: var(--surface);
+}
+
+button.primary {
+	background: var(--ink);
+	border-color: var(--ink);
+	color: var(--bg);
+	font-weight: 600;
+	padding-inline: 16px;
+}
+
+button.primary:hover {
+	background: var(--ink);
+	opacity: 0.85;
+}
+
+button.quiet {
+	border-color: transparent;
+	background: transparent;
+	color: var(--muted);
+}
+
+button.quiet:hover {
+	color: var(--ink);
+	background: var(--surface);
+}
+
+button:disabled {
+	cursor: not-allowed;
+	opacity: 0.35;
+}
+
+/* Spending: the total on the left, what's left (or how far over) on the right, a thin meter below */
+.summary {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 4px 16px;
+}
+
+.total {
+	margin: 0;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 0 10px;
+}
+
+.total-amount {
+	font-size: var(--step-4);
+	font-weight: 600;
+	font-stretch: 85%;
+	letter-spacing: -0.03em;
+	line-height: 1.05;
+}
+
+.total-label,
+.total-limit {
+	color: var(--muted);
+	font-size: var(--step-2);
+}
+
+/* Until there's a limit and every amount reads, only the hint shows */
+.spending:not([data-complete="true"]) :is(.total, .remaining, .meter),
+.spending[data-complete="true"] .total-empty {
+	display: none;
+}
+
+.spending[data-over="true"] .total-amount {
+	color: var(--over);
+}
+
+/* The track spans max(spent, limit), so overspending shows past the limit */
+.meter {
+	--scale: max(var(--spent), var(--limit));
+	position: relative;
+	height: 8px;
+	border-radius: 999px;
+	background: var(--surface);
+	overflow: hidden;
+}
+
+.meter-within,
+.meter-past {
+	position: absolute;
+	inset-block: 0;
+	transition: width 0.25s ease, left 0.25s ease;
+}
+
+.meter-within {
+	left: 0;
+	width: calc(min(var(--spent), var(--limit)) / var(--scale) * 100%);
+	background: var(--ink);
+}
+
+/* A 3px gap at the limit keeps "within" and "over" readable without relying on colour */
+.meter-past {
+	left: calc(var(--limit) / var(--scale) * 100% + 3px);
+	width: max(0px, calc((var(--spent) - var(--limit)) / var(--scale) * 100% - 3px));
+	background: var(--over);
+}
+
+.remaining {
+	margin: 0;
+	font-size: var(--step-1);
+	color: var(--muted);
+	font-variant-numeric: tabular-nums;
+}
+
+.spending[data-over="true"] .remaining {
+	color: var(--over);
+	font-weight: 600;
+}
+
+.form-error {
+	margin: 0;
+	padding: 8px 12px;
+	border-radius: var(--radius);
+	background: var(--over-wash);
+	color: var(--over);
+}
+
+/* Expenses */
+.expenses-head {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 8px;
+}
+
+.count {
+	font-size: var(--step-0);
+	color: var(--muted);
+	font-variant-numeric: tabular-nums;
+}
+
+.expenses {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.expense {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto auto;
+	align-items: center;
+	gap: 0 8px;
+	padding: 3px 0;
+	border-bottom: 1px solid var(--line);
+}
+
+.expense-label {
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.expense-amount {
+	font-variant-numeric: tabular-nums;
+	font-weight: 500;
+	text-align: right;
+}
+
+.expense .remove {
+	min-height: 30px;
+	width: 30px;
+	padding: 0;
+	font-size: 1.125rem;
+	line-height: 1;
+}
+
+.expense .error {
+	grid-column: 1 / -1;
+}
+
+.empty,
+.total-empty {
+	margin: 0;
+	color: var(--muted);
+}
+
+.add {
+	display: grid;
+	grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto;
+	align-items: end;
+	gap: 8px;
+	padding-top: 4px;
+}
+
+/* Close the budget (.page > .commit outranks .page > section, which would make it a grid) */
+.page > .commit {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 14px;
+}
+
+.commit-result,
+.hint {
+	margin: 0;
+	min-width: 0;
+	flex: 1 1 240px;
+}
+
+.hint {
+	color: var(--muted);
+	font-size: var(--step-0);
+}
+
+.commit-result[data-outcome="saved"] {
+	color: var(--ok);
+	font-weight: 600;
+}
+
+.commit-result[data-outcome="rejected"] {
+	color: var(--over);
+	font-weight: 600;
+}
+
+/* The raw shared document, for showing the CRDT state on demand */
+details {
+	color: var(--muted);
+	font-size: var(--step-0);
+}
+
+summary {
+	cursor: pointer;
+	width: fit-content;
+}
+
+pre {
+	margin: 8px 0 0;
+	padding: 12px;
+	max-height: 260px;
+	overflow: auto;
+	background: var(--surface);
+	border-radius: var(--radius);
+	color: var(--ink);
+	font-size: 0.75rem;
+}
+
+@media (max-width: 520px) {
+	.add {
+		grid-template-columns: minmax(0, 1fr);
+		max-width: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.meter-within,
+	.meter-past {
+		transition: none;
+	}
+}

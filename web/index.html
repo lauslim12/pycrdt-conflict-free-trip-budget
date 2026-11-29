@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Realtime Shared Trip Budget</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💴</text></svg>"
+    />
+  </head>
+  <body>
+    <main class="page">
+      <header class="topbar">
+        <span class="room">Room <strong data-testid="room" id="room"></strong></span>
+        <span class="status" data-state="offline" data-testid="status" id="status">offline</span>
+        <span class="people" data-testid="people" hidden id="people"></span>
+        <button class="quiet" data-testid="toggle" id="toggle" type="button">Go online</button>
+        <button class="quiet" data-testid="reset" id="reset" type="button">Reset</button>
+      </header>
+
+      <section aria-label="Trip">
+        <div class="field title-field">
+          <label for="title">Trip name</label>
+          <input class="trip-name" data-testid="title" id="title" name="title" placeholder="Name this trip" type="text" />
+          <span class="error" id="title-error"></span>
+        </div>
+        <div class="settings">
+          <div class="field">
+            <label for="limit">Spending limit</label>
+            <input data-testid="limit" id="limit" inputmode="decimal" name="limit" type="text" />
+            <span class="error" id="limit-error"></span>
+          </div>
+        </div>
+      </section>
+
+      <section aria-label="Spending" class="spending" id="spending">
+        <div class="summary">
+          <p class="total" data-testid="total"><span class="total-label">Total</span> <strong class="total-amount" id="total-amount"></strong> <span class="total-limit" id="total-limit"></span></p>
+          <p class="remaining" id="remaining"></p>
+        </div>
+        <p class="total-empty" id="total-empty">Set a spending limit to see the total.</p>
+        <div class="meter" id="meter">
+          <div class="meter-within"></div>
+          <div class="meter-past"></div>
+        </div>
+        <p class="form-error" data-testid="form-error" hidden id="form-error" role="alert"></p>
+      </section>
+
+      <section aria-labelledby="expenses-heading">
+        <div class="expenses-head">
+          <h2 id="expenses-heading">Expenses</h2>
+          <span class="count" id="expense-count"></span>
+        </div>
+        <ul class="expenses" id="expenses"></ul>
+        <template id="expense-row">
+          <li class="expense" data-testid="expense">
+            <span class="expense-label"></span>
+            <span class="expense-amount"></span>
+            <button class="quiet remove" type="button">×</button>
+            <span class="error"></span>
+          </li>
+        </template>
+        <p class="empty" id="no-expenses">No expenses yet. Add the first one below.</p>
+        <form class="add" id="add-expense">
+          <div class="field">
+            <label for="new-label">Expense</label>
+            <input data-testid="new-label" id="new-label" placeholder="Hotel" type="text" />
+          </div>
+          <div class="field">
+            <label for="new-amount">Amount</label>
+            <input data-testid="new-amount" id="new-amount" inputmode="decimal" placeholder="60000" type="text" />
+          </div>
+          <button data-testid="add" type="submit">Add</button>
+        </form>
+      </section>
+
+      <section class="commit" aria-label="Close the budget">
+        <button class="primary" data-testid="submit" disabled id="submit" type="button">Close budget</button>
+        <p class="hint" id="close-hint">Reconnect to close the budget. Closing checks the merged version.</p>
+        <p aria-live="polite" class="commit-result" data-testid="commit-result" id="commit-result"></p>
+      </section>
+
+      <section>
+        <details>
+          <summary>Shared document</summary>
+          <pre id="state"></pre>
+        </details>
+      </section>
+    </main>
+    <script type="module" src="/script.ts"></script>
+  </body>
+</html>
