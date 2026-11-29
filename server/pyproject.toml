@@ -1,0 +1,22 @@
+[project]
+name = "conflict-free-isnt-error-free-server"
+version = "1.0.0"
+authors = [
+    { name = "lauslim12", email = "31909304+lauslim12@users.noreply.github.com" }
+]
+requires-python = ">=3.15"
+dependencies = [
+    "fastapi>=0.165.0",
+    "fastapi-cli>=0.0.34",
+    "httpx-ws>=0.10.0",
+    "pycrdt>=0.14.13",
+    "pycrdt-websocket>=0.16.9",
+    "pydantic>=2.14.4",
+]
+
+[dependency-groups]
+dev = [
+    "playwright==1.63.0",
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
