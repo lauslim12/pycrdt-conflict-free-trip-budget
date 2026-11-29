@@ -27,12 +27,12 @@ uv run fastapi dev main.py
 # Terminal 2: the validator, which joins a room like a browser tab, `team-trip` can be any name that you like as long as it follows the constraints.
 uv run validator.py team-trip
 
-# Open http://localhost:8080/rooms/team-trip in two windows
-# At the moment, I'm using the default port by FastAPI which is 8080.
+# Open http://localhost:8000/rooms/team-trip in two windows
+# At the moment, I'm using the default port by FastAPI which is 8000.
 
-# Terminal 3 (optional): the demo, as a script
-uv run stage.py           # two windows, one step per Resume click
-uv run stage.py --check   # headless, asserting every step
+# Terminal 3 (optional): the demo, as a script, in the same room as the validator
+uv run stage.py team-trip           # two windows, one step per Resume click
+uv run stage.py team-trip --check   # headless, asserting every step
 
 # Tests, in case you want to experience my learning process
 uv run pytest
@@ -43,6 +43,23 @@ I will explain the packages one by one.
 ### `server`
 
 This is a FastAPI server that acts as the Budget Server and the demonstration. It also contains tests and a Validator Worker to showcase one of my strategies to validate CRDTs, which is by having a "member" joining a room and then validating it.
+
+### `web`
+
+This is the page that people open in the browser: plain HTML, CSS, and one TypeScript file, with Yjs for the shared document. Every browser tab is one replica of the room, just like the validator. Yjs in the browser and `pycrdt` on the server speak the same update format over the websocket, so they merge each other's edits. The data only flows one way and edits only write to the shared document.
+
+Nobody holds the actual document. The server, Validator Worker, and every tab each have their own copy of what they think how the room is supposed to be. The websocket only carries updates between the copies, and the CRDT makes them all end up the same, even after a tab has been offline.
+
+One important thing that you may notice in `index.html` is that I use `data-testid` a lot, it's because I used them for the Playwright in `stage.py`.
+
+The page never validates the budget itself. It shows the errors that the validator writes into the room's `errors` map, and "Close budget" asks the server, which can still reject the budget with a 422. Anything that comes from other peers or from the API is checked with Valibot before the page uses it.
+
+There are two ways to run it, and both need the FastAPI server running on port `8000`:
+
+```bash
+pnpm build
+pnpm dev
+```
 
 ## Inspiration
 
