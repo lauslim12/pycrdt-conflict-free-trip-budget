@@ -44,6 +44,21 @@ I will explain the packages one by one.
 
 This is a FastAPI server that acts as the Budget Server and the demonstration. It also contains tests and a Validator Worker to showcase one of my strategies to validate CRDTs, which is by having a "member" joining a room and then validating it.
 
+### `slides`
+
+The slides, as noted in the presentation, are made with Slidev, an open source software. The slides themselves are in the format of a web application, built with Markdown and Vue. I aim to get them to `WCAG AAA` as much as possible.
+
+To run the slides, you need to go to the `slides` folder and then:
+
+```bash
+pnpm install
+pnpm dev
+```
+
+You can access the presenter mode, overview mode, model context protocol if you are using AI, or even export the slides in various formats.
+
+To check for the accessibility, you need to run `pnpm a11y`.
+
 ### `web`
 
 This is the page that people open in the browser: plain HTML, CSS, and one TypeScript file, with Yjs for the shared document. Every browser tab is one replica of the room, just like the validator. Yjs in the browser and `pycrdt` on the server speak the same update format over the websocket, so they merge each other's edits. The data only flows one way and edits only write to the shared document.
@@ -60,6 +75,8 @@ There are two ways to run it, and both need the FastAPI server running on port `
 pnpm build
 pnpm dev
 ```
+
+When you run `pnpm build`, it'll serve the build in `server`. This is intended to be served by FastAPI.
 
 ## Inspiration
 
