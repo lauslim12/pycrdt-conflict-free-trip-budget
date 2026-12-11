@@ -1,0 +1,20 @@
+{
+  "name": "conflict-free-isnt-error-free-slides",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.28.0",
+  "scripts": {
+    "dev": "slidev slides.md --port 3000",
+    "build": "slidev build slides.md",
+    "a11y": "node a11y.ts"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@slidev/cli": "53.2.0",
+    "@types/node": "26.6.11",
+    "markdown-it-mark": "4.0.0",
+    "playwright": "1.65.2",
+    "qrcode.vue": "3.11.1",
+    "slidev-theme-supa11y": "0.1.1"
+  }
+}

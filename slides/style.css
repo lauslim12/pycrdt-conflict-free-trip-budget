@@ -1,0 +1,44 @@
+/* Section slides look like a notebook page: blue ink, white paper, a highlighter bar, and the subtitle under the title */
+.slidev-layout.supa11y-section {
+  --supa11y-bg: #1e40af;
+  --supa11y-fg: #f8fafc;
+  --supa11y-accent: Mark;
+
+  flex-direction: column;
+  justify-content: center;
+
+  h2 {
+    margin: 0 0 0.5em;
+  }
+}
+
+/* With reduced motion, Magic Move still changes the code in steps unless the delays go too */
+@media (prefers-reduced-motion: reduce) {
+  .shiki-magic-move-container,
+  .shiki-magic-move-item {
+    transition-delay: 0s !important;
+  }
+}
+
+/* The dimmed lines are too faint in dark mode */
+.slidev-code .slidev-code-dishonored {
+  opacity: 1;
+}
+
+/* Otherwise code inside a ==highlight== turns black on the dark chip */
+.slidev-layout mark code {
+  color: var(--supa11y-fg);
+}
+
+.slidev-layout td code {
+  white-space: nowrap;
+}
+
+.slidev-layout.supa11y-section.appendix {
+  --supa11y-bg: #24503f;
+}
+
+/* Comments in the light code theme are a little too faint */
+html:not(.dark) .shiki span[style*="--shiki-light: #66707b" i] {
+  color: #475260;
+}
